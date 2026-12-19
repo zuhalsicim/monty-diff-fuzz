@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "monty-diff-fuzz"
+version = "0.1.0"
+description = "Deterministic differential fuzzer and delta minimizer comparing pydantic-monty against CPython"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [
+    { name = "Zuhal Karadavut" },
+]
+dependencies = [
+    "pydantic-monty>=1.7.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.8.0",
+]
+
+[project.scripts]
+monty-diff-fuzz = "monty_diff_fuzz.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/monty_diff_fuzz"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

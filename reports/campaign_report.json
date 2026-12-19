@@ -1,0 +1,430 @@
+{
+  "python_version": "3.15.2",
+  "monty_version": "1.7.0",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "start_seed": 0,
+  "total_seeds": 2000,
+  "families": [
+    "arithmetic_bitwise",
+    "floats_special",
+    "slicing_ranges",
+    "containers_scoping",
+    "strings_bytes_exceptions"
+  ],
+  "mutation_rate": 0.25,
+  "duration_secs": 2.111,
+  "counts_by_kind": {
+    "MATCH": 1801,
+    "VALUE_MISMATCH": 49,
+    "TYPE_MISMATCH": 0,
+    "EXCEPTION_MISMATCH": 43,
+    "UNSUPPORTED_FEATURE": 107,
+    "INTERNAL_ERROR": 0
+  },
+  "counts_by_family": {
+    "arithmetic_bitwise": {
+      "MATCH": 377,
+      "VALUE_MISMATCH": 0,
+      "TYPE_MISMATCH": 0,
+      "EXCEPTION_MISMATCH": 3,
+      "UNSUPPORTED_FEATURE": 20,
+      "INTERNAL_ERROR": 0
+    },
+    "floats_special": {
+      "MATCH": 336,
+      "VALUE_MISMATCH": 42,
+      "TYPE_MISMATCH": 0,
+      "EXCEPTION_MISMATCH": 0,
+      "UNSUPPORTED_FEATURE": 22,
+      "INTERNAL_ERROR": 0
+    },
+    "slicing_ranges": {
+      "MATCH": 316,
+      "VALUE_MISMATCH": 0,
+      "TYPE_MISMATCH": 0,
+      "EXCEPTION_MISMATCH": 19,
+      "UNSUPPORTED_FEATURE": 65,
+      "INTERNAL_ERROR": 0
+    },
+    "containers_scoping": {
+      "MATCH": 372,
+      "VALUE_MISMATCH": 7,
+      "TYPE_MISMATCH": 0,
+      "EXCEPTION_MISMATCH": 21,
+      "UNSUPPORTED_FEATURE": 0,
+      "INTERNAL_ERROR": 0
+    },
+    "strings_bytes_exceptions": {
+      "MATCH": 400,
+      "VALUE_MISMATCH": 0,
+      "TYPE_MISMATCH": 0,
+      "EXCEPTION_MISMATCH": 0,
+      "UNSUPPORTED_FEATURE": 0,
+      "INTERNAL_ERROR": 0
+    }
+  },
+  "semantic_findings": [
+    {
+      "category": "EXCEPTION_MISMATCH",
+      "signature": [
+        "EXCEPTION_MISMATCH",
+        "ok:None",
+        "exception:TypeError"
+      ],
+      "family": "containers_scoping",
+      "occurrences": 21,
+      "example_seeds": [
+        603,
+        648,
+        658,
+        773,
+        873
+      ],
+      "original_code": "def f(a, b=2, /, c=3, *, d=4, **kw):\n    return (a, b, c, d, sorted(kw.items()))\nf(1, 20, d=40, z=9, a=100)",
+      "minimized_code": "def f(a=3, /, **kw):\n    return None\nf(1, a=1)",
+      "cpython_outcome": "None",
+      "monty_outcome": "TypeError: f() got some positional-only arguments passed as keyword arguments: 'a'",
+      "minimization_evals": 35
+    },
+    {
+      "category": "EXCEPTION_MISMATCH",
+      "signature": [
+        "EXCEPTION_MISMATCH",
+        "ok:range(0, 100000000000000000000)",
+        "exception:OverflowError"
+      ],
+      "family": "slicing_ranges",
+      "occurrences": 19,
+      "example_seeds": [
+        42,
+        407,
+        587,
+        642,
+        647
+      ],
+      "original_code": "r = range(0, 10 ** 20, -1)\n(len(r), bool(r), r[1.0] if len(r) > 5 else None)",
+      "minimized_code": "range(0, 10 ** 20)",
+      "cpython_outcome": "range(0, 100000000000000000000)",
+      "monty_outcome": "OverflowError: Python int too large to convert to C ssize_t",
+      "minimization_evals": 12
+    },
+    {
+      "category": "VALUE_MISMATCH",
+      "signature": [
+        "VALUE_MISMATCH",
+        "ok:False",
+        "ok:True"
+      ],
+      "family": "floats_special",
+      "occurrences": 13,
+      "example_seeds": [
+        36,
+        461,
+        541,
+        626,
+        786
+      ],
+      "original_code": "[float('nan')] == [float('nan')]",
+      "minimized_code": "[float('nan')] == [float('nan')]",
+      "cpython_outcome": "False",
+      "monty_outcome": "True",
+      "minimization_evals": 4
+    },
+    {
+      "category": "VALUE_MISMATCH",
+      "signature": [
+        "VALUE_MISMATCH",
+        "ok:{float('nan'): 1, float('nan'): 2}",
+        "ok:{float('nan'): 2}"
+      ],
+      "family": "floats_special",
+      "occurrences": 12,
+      "example_seeds": [
+        71,
+        186,
+        646,
+        871,
+        941
+      ],
+      "original_code": "len({float('nan'): 1, float('nan'): 2})",
+      "minimized_code": "{float('nan'): 1, float('nan'): 2}",
+      "cpython_outcome": "{float('nan'): 1, float('nan'): 2}",
+      "monty_outcome": "{float('nan'): 2}",
+      "minimization_evals": 7
+    },
+    {
+      "category": "VALUE_MISMATCH",
+      "signature": [
+        "VALUE_MISMATCH",
+        "ok:0",
+        "ok:1"
+      ],
+      "family": "floats_special",
+      "occurrences": 7,
+      "example_seeds": [
+        96,
+        131,
+        351,
+        921,
+        1451
+      ],
+      "original_code": "x = float('nan')\n([x].count(x), [x].count(float('nan')))",
+      "minimized_code": "[float('nan')].count(float('nan'))",
+      "cpython_outcome": "0",
+      "monty_outcome": "1",
+      "minimization_evals": 14
+    },
+    {
+      "category": "VALUE_MISMATCH",
+      "signature": [
+        "VALUE_MISMATCH",
+        "ok:False",
+        "ok:True"
+      ],
+      "family": "containers_scoping",
+      "occurrences": 7,
+      "example_seeds": [
+        663,
+        763,
+        1168,
+        1188,
+        1668
+      ],
+      "original_code": "class Box:\n    def __init__(self, v):\n        self.v = v\n    def __eq__(self, other):\n        return self.v == other\n    def __bool__(self):\n        return self.v > 0\n(Box(1) == 1, Box(1) != 1, bool(Box(0)), bool(Box(2)))",
+      "minimized_code": "class Box:\n    def __init__(self, v):\n        self.v = v\n    def __bool__(self):\n        return False\nbool(Box(0))",
+      "cpython_outcome": "False",
+      "monty_outcome": "True",
+      "minimization_evals": 22
+    },
+    {
+      "category": "VALUE_MISMATCH",
+      "signature": [
+        "VALUE_MISMATCH",
+        "ok:False",
+        "ok:True"
+      ],
+      "family": "floats_special",
+      "occurrences": 5,
+      "example_seeds": [
+        331,
+        881,
+        1586,
+        1616,
+        211
+      ],
+      "original_code": "def _fuzz_fn():\n    x = float('nan')\n    return ([x] == [x], x in [x], float('nan') in [x])\n_fuzz_fn()",
+      "minimized_code": "float('nan') in [float('nan')]",
+      "cpython_outcome": "False",
+      "monty_outcome": "True",
+      "minimization_evals": 12
+    },
+    {
+      "category": "VALUE_MISMATCH",
+      "signature": [
+        "VALUE_MISMATCH",
+        "ok:False",
+        "ok:True"
+      ],
+      "family": "floats_special",
+      "occurrences": 4,
+      "example_seeds": [
+        16,
+        76,
+        236,
+        1206
+      ],
+      "original_code": "x = float('nan')\n({x: 1}[x], float('nan') in {x: 1})",
+      "minimized_code": "float('nan') in {float('nan'): 1}",
+      "cpython_outcome": "False",
+      "monty_outcome": "True",
+      "minimization_evals": 10
+    },
+    {
+      "category": "EXCEPTION_MISMATCH",
+      "signature": [
+        "EXCEPTION_MISMATCH",
+        "ok:0",
+        "exception:ValueError"
+      ],
+      "family": "arithmetic_bitwise",
+      "occurrences": 3,
+      "example_seeds": [
+        495,
+        515,
+        860
+      ],
+      "original_code": "pow(1, -1, -5)",
+      "minimized_code": "pow(1, -1, -5)",
+      "cpython_outcome": "-4",
+      "monty_outcome": "ValueError: pow() 2nd argument cannot be negative when 3rd argument specified",
+      "minimization_evals": 4
+    },
+    {
+      "category": "VALUE_MISMATCH",
+      "signature": [
+        "VALUE_MISMATCH",
+        "ok:False",
+        "ok:True"
+      ],
+      "family": "floats_special",
+      "occurrences": 1,
+      "example_seeds": [
+        276
+      ],
+      "original_code": "__v = ((float('nan'),) == (float('nan'),))\n(__v, bool(__v))",
+      "minimized_code": "(float('nan'),) == (float('nan'),)",
+      "cpython_outcome": "False",
+      "monty_outcome": "True",
+      "minimization_evals": 9
+    }
+  ],
+  "unsupported_findings": [
+    {
+      "category": "UNSUPPORTED_FEATURE",
+      "signature": [
+        "UNSUPPORTED_FEATURE",
+        "ok:None",
+        "exception:NotImplementedError"
+      ],
+      "family": "slicing_ranges",
+      "occurrences": 51,
+      "example_seeds": [
+        172,
+        187,
+        192,
+        262,
+        347
+      ],
+      "original_code": "xs = [0, -0.0, 2, 3, 4]\ndel xs[4:2]\nxs",
+      "minimized_code": "del [4][4:2]",
+      "cpython_outcome": "None",
+      "monty_outcome": "NotImplementedError: The monty syntax parser does not yet support the 'del' statement",
+      "minimization_evals": 11
+    },
+    {
+      "category": "UNSUPPORTED_FEATURE",
+      "signature": [
+        "UNSUPPORTED_FEATURE",
+        "ok:2.675",
+        "exception:AttributeError"
+      ],
+      "family": "floats_special",
+      "occurrences": 22,
+      "example_seeds": [
+        491,
+        666,
+        711,
+        911,
+        1701
+      ],
+      "original_code": "__v = (0.0.conjugate())\n([__v] == [__v], type(__v).__name__)",
+      "minimized_code": "0.0.conjugate()",
+      "cpython_outcome": "0.0",
+      "monty_outcome": "AttributeError: 'float' object has no attribute 'conjugate'",
+      "minimization_evals": 4
+    },
+    {
+      "category": "UNSUPPORTED_FEATURE",
+      "signature": [
+        "UNSUPPORTED_FEATURE",
+        "ok:0",
+        "exception:AttributeError"
+      ],
+      "family": "slicing_ranges",
+      "occurrences": 14,
+      "example_seeds": [
+        1122,
+        1292,
+        1287,
+        272,
+        957
+      ],
+      "original_code": "r = range(2, -1, 1)[3:-2]\n(r.start, r.stop, r.step)",
+      "minimized_code": "range(2)[3:-2].start",
+      "cpython_outcome": "2",
+      "monty_outcome": "AttributeError: 'range' object has no attribute 'start'",
+      "minimization_evals": 7
+    },
+    {
+      "category": "UNSUPPORTED_FEATURE",
+      "signature": [
+        "UNSUPPORTED_FEATURE",
+        "ok:255",
+        "exception:AttributeError"
+      ],
+      "family": "arithmetic_bitwise",
+      "occurrences": 12,
+      "example_seeds": [
+        500,
+        1090,
+        1365,
+        800,
+        1160
+      ],
+      "original_code": "__v = (int.from_bytes(b'', 'little', signed=False))\n([__v] == [__v], type(__v).__name__)",
+      "minimized_code": "int.from_bytes(b'')",
+      "cpython_outcome": "0",
+      "monty_outcome": "AttributeError: type object 'int' has no attribute 'from_bytes'",
+      "minimization_evals": 8
+    },
+    {
+      "category": "UNSUPPORTED_FEATURE",
+      "signature": [
+        "UNSUPPORTED_FEATURE",
+        "ok:b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00'",
+        "exception:AttributeError"
+      ],
+      "family": "arithmetic_bitwise",
+      "occurrences": 4,
+      "example_seeds": [
+        1650,
+        910,
+        1035,
+        1920
+      ],
+      "original_code": "(0).to_bytes(8, 'little', signed=True)",
+      "minimized_code": "0 .to_bytes(8)",
+      "cpython_outcome": "b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00'",
+      "monty_outcome": "AttributeError: 'int' object has no attribute 'to_bytes'",
+      "minimization_evals": 5
+    },
+    {
+      "category": "UNSUPPORTED_FEATURE",
+      "signature": [
+        "UNSUPPORTED_FEATURE",
+        "exception:OverflowError",
+        "exception:AttributeError"
+      ],
+      "family": "arithmetic_bitwise",
+      "occurrences": 3,
+      "example_seeds": [
+        50,
+        610,
+        680
+      ],
+      "original_code": "__v = ((-256).to_bytes(1, 'little', signed=False))\n([__v] == [__v], type(__v).__name__)",
+      "minimized_code": "(-1).to_bytes(1)",
+      "cpython_outcome": "OverflowError: can't convert negative int to unsigned",
+      "monty_outcome": "AttributeError: 'int' object has no attribute 'to_bytes'",
+      "minimization_evals": 10
+    },
+    {
+      "category": "UNSUPPORTED_FEATURE",
+      "signature": [
+        "UNSUPPORTED_FEATURE",
+        "ok:b''",
+        "exception:AttributeError"
+      ],
+      "family": "arithmetic_bitwise",
+      "occurrences": 1,
+      "example_seeds": [
+        1080
+      ],
+      "original_code": "__v = (False .to_bytes(0, 'big', signed=False))\n(__v, bool(__v))",
+      "minimized_code": "False .to_bytes(0)",
+      "cpython_outcome": "b''",
+      "monty_outcome": "AttributeError: 'bool' object has no attribute 'to_bytes'",
+      "minimization_evals": 8
+    }
+  ]
+}
