@@ -690,12 +690,18 @@ class DifferentialOracle:
             max_checkouts_per_worker=1000,
         )
         self._pool.__enter__()
-        if self.isolate_cpython_process:
-            self._cpython_worker = _CPythonWorker(
-                timeout_secs=self.timeout_secs,
-                recursion_limit=self.max_recursion_depth + 50,
-            )
-            self._cpython_worker.start()
+        try:
+            if self.isolate_cpython_process:
+                self._cpython_worker = _CPythonWorker(
+                    timeout_secs=self.timeout_secs,
+                    recursion_limit=self.max_recursion_depth + 50,
+                )
+                self._cpython_worker.start()
+        except BaseException as exc:
+            self._cpython_worker = None
+            self._pool.__exit__(type(exc), exc, exc.__traceback__)
+            self._pool = None
+            raise
         return self
 
     def __exit__(self, *args: object) -> None:

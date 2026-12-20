@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import pytest
+
+import monty_diff_fuzz.oracle as oracle_mod
 from monty_diff_fuzz.oracle import (
     DifferentialOracle,
     DivergenceKind,
@@ -95,3 +98,18 @@ def test_oracle_live_matches_values_exceptions_and_timeouts() -> None:
         assert r_timeout.kind == DivergenceKind.MATCH
         assert r_timeout.cpython.kind == "timeout"
         assert r_timeout.monty.kind == "timeout"
+
+
+def test_oracle_enter_cleans_up_monty_pool_on_worker_startup_failure(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    def _boom(self: object) -> None:
+        raise OSError("simulated subprocess startup failure")
+
+    monkeypatch.setattr(oracle_mod._CPythonWorker, "start", _boom)
+    oracle = DifferentialOracle(timeout_secs=0.3)
+    with pytest.raises(OSError, match="simulated subprocess startup failure"):
+        oracle.__enter__()
+
+    assert oracle._pool is None
+    assert oracle._cpython_worker is None

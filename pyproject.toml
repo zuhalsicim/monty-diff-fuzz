@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "monty-diff-fuzz"
-version = "0.1.0"
+version = "1.0.0"
 description = "Deterministic differential fuzzer and delta minimizer comparing pydantic-monty against CPython"
 readme = "README.md"
 license = "MIT"
@@ -24,6 +24,11 @@ dev = [
 
 [project.scripts]
 monty-diff-fuzz = "monty_diff_fuzz.cli:main"
+
+[project.urls]
+Homepage = "https://zuhalsicimkaradavut.com"
+Repository = "https://github.com/zuhalsicim/monty-diff-fuzz"
+Issues = "https://github.com/zuhalsicim/monty-diff-fuzz/issues"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/monty_diff_fuzz"]
