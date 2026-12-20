@@ -4,6 +4,14 @@ Deterministic differential fuzzer and delta minimizer comparing `pydantic-monty`
 
 When a Python interpreter is re-implemented in Rust as a sandbox, small semantic differences tend to hide in numeric edge cases, container equality rules, function call binding, and exception boundaries. This tool generates seeded Python snippets across five language families, runs each snippet in both an isolated CPython worker and a `pydantic-monty` worker pool, classifies every difference, and shrinks each unique divergence into a small reproducer.
 
+## Quickstart
+
+```bash
+pip install -e ".[dev]"
+pytest -v
+monty-diff-fuzz --seeds 200 --start-seed 0
+```
+
 ## Architecture
 
 - `src/monty_diff_fuzz/generator.py`: Deterministic seeded program generator and AST mutator covering five families:
@@ -74,6 +82,11 @@ ruff check src tests
 ruff format --check src tests
 pytest -v
 ```
+
+## Scope and Limits
+
+- Targets deterministic pure-Python expression, container, scoping, exception, and numeric semantics supported by `pydantic-monty` under bounded memory, recursion, and wall-clock limits.
+- C-extension modules, filesystem or network I/O, multi-threading, `async` event loops, and non-deterministic `hash()` ordering remain outside the differential oracle scope.
 
 ## License
 
